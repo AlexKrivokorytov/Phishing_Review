@@ -9,6 +9,7 @@ export const config = {
   },
   server: {
     defaultPort: 3001,
+    clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   },
   routes: {
     import: '/api/import',

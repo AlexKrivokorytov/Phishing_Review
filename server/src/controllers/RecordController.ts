@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { RecordService } from '../services/RecordService';
-import type { UpdateRecordDto, RecordFilters } from '../types/record.types';
+import type { UpdateRecordDto } from '../types/record.types';
 import { VALID_LABELS, VALID_STATUSES } from '../config/constants';
 import { RecordNotFoundError } from '../utils/errors';
 import { parseRecordFilters } from '../utils/parseFilters';

@@ -13,7 +13,8 @@ import { HttpError } from './utils/errors';
 const app = express();
 const PORT = Number(process.env.PORT ?? config.server.defaultPort) || config.server.defaultPort;
 
-app.use(cors());
+// Only the web client may call the API from a browser.
+app.use(cors({ origin: config.server.clientOrigin }));
 app.use(express.json());
 
 app.use(config.routes.import, importRoutes);

@@ -12,6 +12,7 @@ services:
       - NODE_ENV=production
       - PORT=3001
       - DB_PATH=/home/node/app/data/database.db
+      - CLIENT_ORIGIN=http://localhost:${CLIENT_PORT:-5173}
 
   client:
     build:

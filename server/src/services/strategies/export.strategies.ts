@@ -59,6 +59,8 @@ export class CsvExportStrategy implements IExportStrategy {
 
     return stringify(flattenedRecords, {
       header: true,
+      // Imported values are attacker-controlled: stop spreadsheets from running them as formulas.
+      escape_formulas: true,
       columns: CSV_EXPORT_COLUMNS,
     });
   }

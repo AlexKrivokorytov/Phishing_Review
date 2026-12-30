@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { ExportController } from '../../src/controllers/ExportController';
 import { ExportService } from '../../src/services/ExportService';
-import type { Request, Response, NextFunction } from 'express';
+import type { Request, Response } from 'express';
 import { JsonExportStrategy, CsvExportStrategy } from '../../src/services/strategies/export.strategies';
 import { config } from '../../src/config';
 

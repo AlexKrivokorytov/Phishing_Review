@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, test } from 'vitest';
+import { describe, expect, beforeEach, afterEach, test } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import { ImportService } from '../../src/services/ImportService';

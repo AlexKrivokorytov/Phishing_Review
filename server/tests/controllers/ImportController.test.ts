@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { ImportController } from '../../src/controllers/ImportController';
 import { ImportService } from '../../src/services/ImportService';
-import type { Request, Response, NextFunction } from 'express';
+import type { Request, Response } from 'express';
 
 describe('ImportController', () => {
   const mockImportService = {

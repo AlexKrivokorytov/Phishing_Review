@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { TagController } from '../../src/controllers/TagController';
 import { TagRepository } from '../../src/repositories/TagRepository';
-import type { Request, Response, NextFunction } from 'express';
+import type { Request, Response } from 'express';
 
 describe('TagController', () => {
   const mockTagRepo = {

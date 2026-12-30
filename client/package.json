@@ -8,8 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test": "vitest run",
+    "typecheck": "tsc -b",
+    "coverage": "vitest run --coverage"
   },
   "dependencies": {
     "react": "^19.2.6",

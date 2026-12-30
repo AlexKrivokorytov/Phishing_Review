@@ -1,91 +1,49 @@
-# Phishing Review & Labeling Tool
+# PhishGuard — phishing review and labeling tool
 
-A local full-stack web application for importing, reviewing, labeling, and exporting potentially malicious URLs and emails.
+A local web app for triaging suspicious URLs and email addresses: import a dataset, review and label each record, attach evidence tags and export the result.
 
-## 🛠️ Tech Stack
-- **Frontend:** React, Vite, TypeScript, Pure CSS
-- **Backend:** Node.js, Express.js, TypeScript
-- **Database:** SQLite (`better-sqlite3`)
-- **Testing:** Vitest
+![Dashboard](docs/screenshots/dashboard.jpg)
 
-## 🚀 Quick Start
+## Features
 
-### 1. Install Dependencies
+- CSV and JSON import with validation and duplicate detection
+- Labels (benign, suspicious, phishing, malware), review status, notes and evidence tags
+- Full-text search (SQLite FTS5), filters and pagination
+- CSV and JSON export of the filtered view
+- Everything stays on your machine: no external services
 
-You need to install dependencies for both the frontend and backend.
+## Tech stack
 
-```bash
-# Install backend dependencies
-cd server
-npm install
+React 19 · TypeScript · Vite · Node.js · Express 5 · SQLite (`better-sqlite3`) · Vitest · Docker · GitHub Actions
 
-# Install frontend dependencies
-cd ../client
-npm install
-```
+The API is layered (routes → controllers → services → repositories), import and export formats are interchangeable strategies, and dependencies are wired in one container. Diagrams: [`docs/Diagrams.drawio`](docs/Diagrams.drawio).
 
-### 2. Start the Development Servers
-
-#### Option A: Using Docker (Recommended)
-You can start both the frontend and backend simultaneously using Docker Compose:
-```bash
-docker-compose up --build
-```
-*The Web UI will be available at `http://localhost:5173` and the API at `http://localhost:3001`.*
-
-#### Option B: Running Locally (Node.js)
-You will need two terminal windows to run both servers concurrently.
-
-**Terminal 1 (Backend):**
-```bash
-cd server
-npm run dev
-```
-
-**Terminal 2 (Frontend):**
-```bash
-cd client
-npm run dev
-```
-*The Web UI runs on `http://localhost:5173`. Open this URL in your browser.*
-
-## 🧪 Testing & Linting
-
-Both the `client` and `server` directories have comprehensive test suites and linters configured. 
+## Run with Docker
 
 ```bash
-# Run backend tests & coverage
-cd server
-npm run test
-npm run coverage
-
-# Run frontend tests & coverage
-cd client
-npm run test
-npm run coverage
+docker compose up --build
 ```
 
-To check for code style and type errors, you can run the following inside either `client` or `server`:
-```bash
-npm run lint      # Runs ESLint
-npm run typecheck # Runs TypeScript compiler checks
-```
+Web UI: http://localhost:5173 · API: http://localhost:3001
 
-## 📂 Project Structure
-- `/server` — Express REST API and SQLite database layer.
-- `/client` — React UI.
-
-## 🗄️ Demo Data
-
-The project ships with a seed script that populates the database with realistic synthetic phishing records for testing and demo purposes.
+## Local development
 
 ```bash
-cd server
-npm run seed
+cd server && npm ci && npm run seed && npm run dev   # terminal 1, with demo data
+cd client && npm ci && npm run dev                   # terminal 2
 ```
 
-> After seeding, start the app normally and the dashboard will be pre-filled with sample data.
+Sample files to try the import with are in [`demo/`](demo).
 
-## 🔒 Offline / Local
+## Security
 
-This application runs **entirely on your local machine**. No data is sent to any external server or cloud service. The SQLite database file is stored at `server/database.db`.
+The imported data is hostile by nature, so:
+
+- URLs are shown as plain text and are never clickable;
+- CSV export escapes cells that spreadsheets would run as formulas;
+- uploads are limited to 10 MB and deleted after parsing;
+- browsers may call the API only from the web client's origin.
+
+## Checks
+
+Both `server/` and `client/` provide `npm run lint`, `typecheck`, `test`, `coverage` and `build`; CI runs them on every push and pull request.

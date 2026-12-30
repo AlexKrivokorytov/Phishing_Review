@@ -1,6 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { DatabaseFactory } from '../../src/db/index';
-import { config } from '../../src/config';
 
 describe('DatabaseFactory', () => {
   const originalEnv = process.env.NODE_ENV;
